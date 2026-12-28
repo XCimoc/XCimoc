@@ -211,6 +211,8 @@ jobs:
     runs-on: ubuntu-latest
     if: startsWith(github.ref, 'refs/tags/v')
     needs: build-data-server # 先确认 Go 3 个目标都 OK，再建 Release（避免空 Release）
+    permissions:
+      contents: write
 
     steps:
       - uses: actions/checkout@v5
